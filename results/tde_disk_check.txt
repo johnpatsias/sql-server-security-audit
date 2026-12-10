@@ -1,0 +1,2 @@
+before_tde: 600 plaintext '@example.com' strings in ClinicLab.mdf
+after_tde: 0 plaintext '@example.com' strings in ClinicLab.mdf

@@ -1,0 +1,33 @@
+RunLabel Passed Total ScorePct
+-------- ------ ----- --------
+baseline 6 28 21.4
+CheckId Severity Status Title Detail
+------- -------- ------ ----- ------
+C01 High PASS xp_cmdshell disabled xp_cmdshell = 0
+C02 Medium FAIL CLR integration disabled clr enabled = 1
+C03 Medium PASS OLE Automation procedures disabled Ole Automation Procedures = 0
+C04 Medium FAIL Ad hoc distributed queries disabled Ad Hoc Distributed Queries = 1
+C05 Medium FAIL Cross-database ownership chaining off cross db ownership chaining = 1
+C06 Low FAIL Remote dedicated admin connection off remote admin connections = 1
+C07 Medium PASS Scan for startup procedures off scan for startup procs = 0
+C08 Medium FAIL Contained database authentication off contained database authentication = 1
+C09 High FAIL sa login disabled principal_id 1 is_disabled = 0
+C10 Low FAIL sa login renamed principal_id 1 name = sa
+C11 High FAIL All SQL logins enforce password policy CHECK_POLICY off: clinic_app_old
+C12 Medium FAIL sysadmin SQL logins enforce password expiration CHECK_EXPIRATION off: sa, lab_dba, clinic_app_old
+C13 High FAIL sysadmin limited to approved accounts Unapproved sysadmin members: BUILTIN\Administrators, clinic_app_old
+C14 Medium PASS Login auditing captures failed logins audit level = failure
+C15 High FAIL guest cannot connect to user databases guest CONNECT in: ClinicLab
+C16 High FAIL TRUSTWORTHY off on user databases TRUSTWORTHY on: ClinicLab
+C17 High FAIL public role has no rights on clinic data 1 grant(s) to public on schemas or user tables
+C18 High FAIL db_owner holds only dbo Extra db_owner members: frontdesk
+C19 Medium PASS No orphaned database users Orphaned: none
+C20 High FAIL Row-level security on patient tables 0 of 2 PHI tables filtered by an enabled policy
+C21 Medium FAIL Dynamic data masking on contact fields 0 masked column(s)
+C22 High FAIL TDE encrypts ClinicLab at rest encryption_state = no
+C23 High FAIL TDE certificate and key backed up no backed-up TDE certificate
+C24 High FAIL No SSN stored in plaintext Plaintext SSN columns: phi.Patient.SSN
+C25 High FAIL Latest full backup is encrypted and under 7 days old no full backup
+C26 Medium PASS Client connections are encrypted (TLS) 1 of 1 connections encrypted
+C27 High FAIL Server audit on: failed logins and role changes 0 of 2 required action groups in an enabled audit
+C28 High FAIL Reads of PHI are audited 0 SELECT audit action(s) on schema phi

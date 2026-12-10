@@ -1,0 +1,26 @@
+name: lab
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-harden-attack-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull SQL Server 2022
+        run: docker pull mcr.microsoft.com/mssql/server:2022-latest
+      - name: Build, harden, attack, report, test
+        run: bash scripts/run_lab.sh
+      - name: Test summary
+        if: always()
+        run: cat results/TEST_RESULTS.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-results
+          path: results/

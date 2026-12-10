@@ -1,0 +1,17 @@
+Changed database context to 'master'.
+Changed database context to 'ClinicLab'.
+db                                                                                                                               encryption_state key_algorithm                                                                                                                    key_length  percent_complete
+-------------------------------------------------------------------------------------------------------------------------------- ---------------- -------------------------------------------------------------------------------------------------------------------------------- ----------- ----------------
+ClinicLab                                                                                                                                       3 AES                                                                                                                                      256              0.0
+SSN plaintext column dropped after a full round-trip check.
+Changed database context to 'master'.
+Processed 624 pages for database 'ClinicLab', file 'ClinicLab' on file 1.
+Processed 2 pages for database 'ClinicLab', file 'ClinicLab_log' on file 1.
+BACKUP DATABASE successfully processed 626 pages in 0.027 seconds (180.989 MB/sec).
+The backup set on file 1 is valid.
+Processed 624 pages for database 'ClinicLab_RestoreTest', file 'ClinicLab' on file 1.
+Processed 2 pages for database 'ClinicLab_RestoreTest', file 'ClinicLab_log' on file 1.
+RESTORE DATABASE successfully processed 626 pages in 0.030 seconds (162.890 MB/sec).
+step         patients    encounters 
+------------ ----------- -----------
+restore test         600        1800

@@ -1,0 +1,7 @@
+Changed database context to 'master'.
+Contained: backdoor_svc removed from sysadmin and disabled.
+event_time          action_name                                                                                                                      succeeded object_name                                                                                                                     
+------------------- -------------------------------------------------------------------------------------------------------------------------------- --------- --------------------------------------------------------------------------------------------------------------------------------
+2026-12-10 17:39:58 CREATE                                                                                                                                   1 backdoor_svc                                                                                                                    
+2026-12-10 17:39:58 ADD MEMBER                                                                                                                               1 sysadmin                                                                                                                        
+Eradicated: backdoor_svc dropped.

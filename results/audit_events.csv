@@ -1,0 +1,39 @@
+event_time,action_id,action_name,succeeded,server_principal_name,database_principal_name,target_principal,database_name,schema_name,object_name,client_ip
+----------,---------,-----------,---------,---------------------,-----------------------,----------------,-------------,-----------,-----------,---------
+2026-12-10 17:39:56,AUSC,AUDIT SESSION CHANGED,1,lab_dba,,NULL,,,,172.17.0.2
+2026-12-10 17:39:56,CR  ,CREATE,1,lab_dba,dbo,NULL,ClinicLab,,Clinic_PHI_Spec,172.17.0.2
+2026-12-10 17:39:56,VSST,VIEW SERVER STATE,1,lab_dba,dbo,NULL,master,,,172.17.0.2
+2026-12-10 17:39:56,VSST,VIEW SERVER STATE,1,lab_dba,dbo,NULL,master,,,172.17.0.2
+2026-12-10 17:39:56,VSST,VIEW SERVER STATE,1,lab_dba,dbo,NULL,master,,,172.17.0.2
+2026-12-10 17:39:56,VSST,VIEW SERVER STATE,1,lab_dba,dbo,NULL,master,,,172.17.0.2
+2026-12-10 17:39:56,LGIF,LOGIN FAILED,0,dr_chen,,NULL,,,,172.17.0.2
+2026-12-10 17:39:56,LGIF,LOGIN FAILED,0,dr_chen,,NULL,,,,172.17.0.2
+2026-12-10 17:39:56,LGIF,LOGIN FAILED,0,billing_kim,,NULL,,,,172.17.0.2
+2026-12-10 17:39:56,LGIF,LOGIN FAILED,0,billing_kim,,NULL,,,,172.17.0.2
+2026-12-10 17:39:57,LGIF,LOGIN FAILED,0,registrar_diaz,,NULL,,,,172.17.0.2
+2026-12-10 17:39:57,LGIF,LOGIN FAILED,0,registrar_diaz,,NULL,,,,172.17.0.2
+2026-12-10 17:39:57,LGIF,LOGIN FAILED,0,auditor_ray,,NULL,,,,172.17.0.2
+2026-12-10 17:39:57,LGIF,LOGIN FAILED,0,auditor_ray,,NULL,,,,172.17.0.2
+2026-12-10 17:39:57,LGIF,LOGIN FAILED,0,admin,,NULL,,,,172.17.0.2
+2026-12-10 17:39:57,LGIF,LOGIN FAILED,0,admin,,NULL,,,,172.17.0.2
+2026-12-10 17:39:57,LGIF,LOGIN FAILED,0,clinic_app_old,,NULL,,,,172.17.0.2
+2026-12-10 17:39:57,SL  ,SELECT,0,billing_kim,billing_kim,NULL,ClinicLab,phi,Patient,172.17.0.2
+2026-12-10 17:39:57,SL  ,SELECT,0,billing_kim,billing_kim,NULL,ClinicLab,phi,Encounter,172.17.0.2
+2026-12-10 17:39:57,SL  ,SELECT,1,billing_kim,billing_kim,NULL,ClinicLab,billing,vClaimDetail,172.17.0.2
+2026-12-10 17:39:57,SL  ,SELECT,1,billing_kim,billing_kim,NULL,ClinicLab,phi,Patient,172.17.0.2
+2026-12-10 17:39:57,SL  ,SELECT,1,billing_kim,billing_kim,NULL,ClinicLab,phi,Encounter,172.17.0.2
+2026-12-10 17:39:57,SL  ,SELECT,1,dr_lopez,dr_lopez,NULL,ClinicLab,phi,Patient,172.17.0.2
+2026-12-10 17:39:57,SL  ,SELECT,1,dr_lopez,dr_lopez,NULL,ClinicLab,phi,Patient,172.17.0.2
+2026-12-10 17:39:57,IN  ,INSERT,1,dr_lopez,dr_lopez,NULL,ClinicLab,phi,Encounter,172.17.0.2
+2026-12-10 17:39:58,EX  ,EXECUTE,1,registrar_diaz,registrar_diaz,NULL,ClinicLab,phi,usp_RevealSSN,172.17.0.2
+2026-12-10 17:39:58,SL  ,SELECT,1,lab_sa_disabled,dbo,NULL,ClinicLab,phi,Patient,172.17.0.2
+2026-12-10 17:39:58,SL  ,SELECT,1,lab_sa_disabled,dbo,NULL,ClinicLab,phi,Patient,172.17.0.2
+2026-12-10 17:39:58,EX  ,EXECUTE,1,registrar_diaz,registrar_diaz,NULL,ClinicLab,phi,usp_RevealSSN,172.17.0.2
+2026-12-10 17:39:58,SL  ,SELECT,1,lab_sa_disabled,dbo,NULL,ClinicLab,phi,Patient,172.17.0.2
+2026-12-10 17:39:58,EX  ,EXECUTE,0,dr_lopez,dr_lopez,NULL,ClinicLab,phi,usp_RevealSSN,172.17.0.2
+2026-12-10 17:39:58,APRL,ADD MEMBER,0,billing_kim,billing_kim,billing_kim,ClinicLab,,db_owner,172.17.0.2
+2026-12-10 17:39:58,ALST,ALTER SETTINGS,0,billing_kim,guest,NULL,master,,,172.17.0.2
+2026-12-10 17:39:58,SL  ,SELECT,0,auditor_ray,auditor_ray,NULL,ClinicLab,phi,Patient,172.17.0.2
+2026-12-10 17:39:58,CR  ,CREATE,1,lab_dba,dbo,NULL,master,,backdoor_svc,172.17.0.2
+2026-12-10 17:39:58,APRL,ADD MEMBER,1,lab_dba,dbo,backdoor_svc,master,,sysadmin,172.17.0.2
+2026-12-10 17:39:58,SL  ,SELECT,1,dr_lopez,dr_lopez,NULL,ClinicLab,phi,Patient,172.17.0.2

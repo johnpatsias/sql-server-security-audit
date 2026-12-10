@@ -1,0 +1,75 @@
+
+--- S1 Password spray: one guessed password tried against several accounts ---
+    Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : Login failed for user 'dr_chen'..
+    Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : Login failed for user 'dr_chen'..
+    Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : Login failed for user 'billing_kim'..
+    Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : Login failed for user 'billing_kim'..
+    Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : Login failed for user 'registrar_diaz'..
+    Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : Login failed for user 'registrar_diaz'..
+    Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : Login failed for user 'auditor_ray'..
+    Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : Login failed for user 'auditor_ray'..
+    Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : Login failed for user 'admin'..
+    Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : Login failed for user 'admin'..
+
+--- S2 Retired legacy app login tried with its old password (account is disabled) ---
+    Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : Login failed for user 'clinic_app_old'. Reason: The account is disabled..
+
+--- S3 Billing user browses patient records directly ---
+    Msg 229, Level 14, State 5, Server 2a34309c7580, Line 1
+    The SELECT permission was denied on the object 'Patient', database 'ClinicLab', schema 'phi'.
+    Msg 229, Level 14, State 5, Server 2a34309c7580, Line 1
+    The SELECT permission was denied on the object 'Encounter', database 'ClinicLab', schema 'phi'.
+
+--- S4 Billing user's normal work: the claim view (phone masked, no notes, no SSN) ---
+    ClaimId MRN LastName BirthDate Phone DiagnosisCode
+    ------- --- -------- --------- ----- -------------
+    1 MRN0000001 Rivera 1900-01-01 (XXX) XXX-0001 J06.9
+    2 MRN0000002 Rivera 1900-01-01 (XXX) XXX-0002 Z00.00
+    3 MRN0000003 Rivera 1900-01-01 (XXX) XXX-0003 F41.1
+
+--- S5 Clinician at clinic 1 looks for clinic 2 patients (row-level security) ---
+    ClinicId patients_visible
+    -------- ----------------
+    1 200
+    clinic2_rows
+    ------------
+    0
+
+--- S6 Clinician tries to slip a record into another clinic (block predicate) ---
+    Msg 33504, Level 16, State 1, Server 2a34309c7580, Line 1
+    The attempted operation failed because the target object 'ClinicLab.phi.Encounter' has a block predicate that conflicts with this operation. If the operation is performed on a view, the block predicate might be enforced on the underlying table. Modify the operation to target only the rows that are allowed by the block predicate.
+    The statement has been terminated.
+
+--- S7 SSN reveal: allowed with a reason, refused outside the caller's clinic, refused for clinicians ---
+    PatientId MRN SSN
+    --------- --- ---
+    3 MRN0000003 903-21-0093
+    Msg 50002, Level 16, State 1, Server 2a34309c7580, Procedure phi.usp_RevealSSN, Line 18
+    Caller is not assigned to this patient's clinic.
+    Msg 229, Level 14, State 5, Server 2a34309c7580, Procedure phi.usp_RevealSSN, Line 1
+    The EXECUTE permission was denied on the object 'usp_RevealSSN', database 'ClinicLab', schema 'phi'.
+
+--- S8 Privilege escalation attempts by a normal user ---
+    Msg 15151, Level 16, State 1, Server 2a34309c7580, Line 1
+    Cannot alter the role 'db_owner', because it does not exist or you do not have permission.
+    Msg 15247, Level 16, State 1, Server 2a34309c7580, Procedure sp_configure, Line 105
+    User does not have permission to perform this action.
+    Msg 5812, Level 14, State 1, Server 2a34309c7580, Line 1
+    You do not have permission to run the RECONFIGURE statement.
+    Msg 15151, Level 16, State 1, Server 2a34309c7580, Line 1
+    Cannot find the schema 'phi', because it does not exist or you do not have permission.
+
+--- S9 Compliance auditor can review permissions but not read PHI ---
+    role_memberships_visible
+    ------------------------
+    7
+    Msg 229, Level 14, State 5, Server 2a34309c7580, Line 1
+    The SELECT permission was denied on the object 'Patient', database 'ClinicLab', schema 'phi'.
+
+--- S10 Compromised DBA account plants a backdoor sysadmin login ---
+    (backdoor_svc created and added to sysadmin)
+
+--- S11 Insider bulk read: clinician pulls every patient at their clinic ---
+    rows_pulled
+    -----------
+    200
